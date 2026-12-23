@@ -1,0 +1,6 @@
+{
+  "name": "claude-theme",
+  "description": "Theme cho Claude desktop",
+  "owner": { "name": "hoasama" },
+  "plugins": [{ "name": "fuji-sakura", "source": "./" }]
+}
