@@ -2,8 +2,9 @@
 
 Theme **Sakura Phú Sĩ** cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `fuji-sakura`.
 
-- Núi Phú Sĩ kiểu khắc gỗ mọc lên từ hồ gợn sóng, mặt trời đỏ sau đỉnh núi. Bản tối là trăng.
-- Cành anh đào ở góc trên bên trái, cánh hoa rơi chậm.
+- Chế độ sáng: tranh kiểu màu nước với núi Phú Sĩ phủ tuyết, mặt trời hồng, đồi thông bên hồ và cành anh đào bên trái.
+- Chế độ tối: đêm trăng với núi Phú Sĩ, tán anh đào và thuyền đèn trên hồ, dồn về bên phải để khung chat không che.
+- Cánh hoa rơi, sóng và mây trôi chậm.
 - Tin nhắn có card nền đặc để chữ luôn dễ đọc trên cảnh.
 - Tự theo chế độ sáng hoặc tối của app.
 
@@ -31,7 +32,9 @@ claude --plugin-dir .
 | File | Nội dung |
 | --- | --- |
 | `hooks/look.ts` | Bảng màu và kiểu dáng tin nhắn |
-| `hooks/scene.ts` | Cảnh nền SVG: núi, hồ, hoa, mây |
+| `hooks/scene.ts` | Ghép hai cảnh, chuyển động và cánh hoa rơi |
+| `hooks/scene-day.ts` | Cảnh SVG cho chế độ sáng |
+| `hooks/scene-night.ts` | Cảnh SVG cho chế độ tối |
 | `hooks/register.tsx` | Đặt theme khi phiên bắt đầu và vẽ cảnh nền |
 | `hooks/make-colors.js` | Công cụ tạo màu đi kèm Claude Code, giữ nguyên |
 | `tests/theme.test.tsx` | Kiểm tra màu, bản dự phòng và cảnh nền |

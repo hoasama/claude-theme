@@ -5,12 +5,15 @@ import { SCENE } from './scene'
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    try {
-      await $.theme.set(LOOK)
-    } catch (error) {
+    const set = await $.theme.set(LOOK).catch(error => {
       // Bản Claude cũ chưa nhận `style` thì vẫn có màu và cảnh nền.
       $.ui.log(String(error))
-      await $.theme.set(BASE)
+
+      return $.theme.set(BASE)
+    })
+
+    if (!set.isDrawn) {
+      $.ui.status(set.reason)
     }
 
     return next(e)

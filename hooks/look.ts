@@ -10,10 +10,10 @@ const made = makeColors({
   light: {
     gray: {
       anchors: {
-        'surface-0': '#f1dbe3',
-        'surface-1': '#fdf6f9',
-        'surface-2': '#fffcfd',
-        'surface-3': '#fffcfd',
+        'surface-0': '#f3e6dd',
+        'surface-1': '#fdf8f4',
+        'surface-2': '#fffdfb',
+        'surface-3': '#fffdfb',
         'text-primary': '#33202b',
         'text-secondary': '#574050',
         'text-muted': '#654c5a',

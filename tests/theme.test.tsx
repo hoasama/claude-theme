@@ -34,9 +34,24 @@ test('an older build without style still gets colors and the scene', async ($, o
   expect(sets[1]?.backdrop).toEqual({ scene: 'fuji', glass: { opacity: 0.85 } })
 })
 
+test('says why when nothing draws the theme', async ($, on) => {
+  const shown: unknown[] = []
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('theme.set', () => ({ value: { isDrawn: false, reason: 'no client' } }))
+  on('ui.status', (_, e) => {
+    shown.push(e)
+
+    return { value: undefined }
+  })
+
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+
+  expect(JSON.stringify(shown)).toContain('no client')
+})
+
 test('the scene draws on desktop and mobile, within the size limit', async $ => {
-  // Bản viết lại của desktop dài thêm, nên giữ xa mức 131072.
-  expect(SCENE.length < 55_000).toBe(true)
+  // Bản viết lại của desktop dài thêm khoảng 4%, nên giữ xa mức 131072.
+  expect(SCENE.length < 105_000).toBe(true)
   expect(/NaN|undefined/.test(SCENE)).toBe(false)
 
   for (const surface of ['desktop', 'mobile'] as const) {
