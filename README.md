@@ -4,7 +4,7 @@ Ba theme cho Claude desktop (tab Code), đóng gói thành một mod của Claud
 
 ## Đổi theme
 
-Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Sakura Phú Sĩ**, **Theme: Lá phong Torii** hoặc **Theme: Đêm anh đào**. Giao diện đổi ngay, và các phiên sau vẫn giữ lựa chọn đó. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
+Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Sakura Phú Sĩ**, **Theme: Lá phong Torii** hoặc **Theme: Đêm anh đào**. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Theme: Mặc định của Claude** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
 
 ## Sakura Phú Sĩ (mặc định)
 
@@ -46,10 +46,12 @@ Hai cách trên lấy mã từ nhánh mặc định (`main`). Mã đang phát tr
 
 ```
 git switch dev
-claude plugin install phu-si-themes --marketplace ./ --scope local
+claude plugin install phu-si-themes --marketplace ./ --scope user
 ```
 
-Rồi mở một phiên mới của thư mục này trong Claude desktop.
+Rồi mở một phiên mới trong Claude desktop. Bản cài này đọc mã từ thư mục đã clone, nên đừng xóa hay chuyển thư mục đó.
+
+Plugin chỉ chạy khi cài cho mọi repo (`--scope user`, cũng là mặc định). Cài với `--scope local` hoặc `--scope project` thì theme không được áp dụng, vì app giữ lại màu khi chuyển sang repo không có plugin.
 
 ## Cấu trúc
 
