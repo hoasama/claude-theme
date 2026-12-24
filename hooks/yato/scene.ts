@@ -3,7 +3,7 @@ const YATO = '<path fill="#000" stroke="#fff" stroke-width="50" stroke-linejoin=
 
 // Khung chat rộng 768 và luôn ở giữa, nên mép phải hình cách giữa 632px: còn thấy được khi hai thanh bên đang mở.
 const STYLE = `.nen{fill:#fffbeb}@media (prefers-color-scheme:dark){.nen{fill:#282a36}}
-.yato{transform:translate(632px,0) scale(.22) translate(-1610px,-3106px)}
-@media (max-width:600px){.yato{transform:translate(185px,0) scale(.16) translate(-1610px,-3106px)}}`
+.yato{transform:translate(632px,0) scale(.154) translate(-1610px,-3106px)}
+@media (max-width:600px){.yato{transform:translate(185px,0) scale(.112) translate(-1610px,-3106px)}}`
 
 export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><style>${STYLE}</style><rect class="nen" width="100%" height="100%"/><svg x="50%" y="100%" overflow="visible"><g class="yato">${YATO}</g></svg></svg>`
