@@ -31,7 +31,7 @@ Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Lá 
 
 - Chế độ tối: Yato ôm má hoảng hốt ở góc dưới bên phải, có viền trắng bao quanh, nền và giao diện theo bảng màu Dracula của VS Code, code cũng tô màu Dracula.
 - Chế độ sáng: cùng nhân vật trên nền kem của Alucard, bản sáng chính thức của Dracula.
-- Cảnh đứng yên, màu nhấn tím.
+- Cảnh đứng yên, màu nhấn tím. Nhân vật to dần theo cỡ cửa sổ và luôn đứng cạnh khung chat.
 
 ## Chung cho mọi theme
 
