@@ -1,11 +1,14 @@
 import type { ThemeSetArgs } from 'claude-code'
 
+import * as giangSinh from './giang-sinh/colors'
+import { SCENE as GIANG_SINH } from './giang-sinh/scene'
 import * as phong from './phong/colors'
 import { SCENE as PHONG } from './phong/scene'
 
 // `id` vừa là tên cảnh nền, vừa là giá trị lưu lựa chọn. Theme đầu tiên là mặc định.
 export const THEMES = [
   { id: 'phong', name: 'Lá phong Torii', ...phong, scene: PHONG, alt: 'Núi Phú Sĩ bên hồ, cổng torii và lá phong rơi' },
+  { id: 'giang-sinh', name: 'Giáng sinh', ...giangSinh, scene: GIANG_SINH, alt: 'Cây thông Noel trong phòng gỗ ấm, hộp quà và cửa sổ tuyết rơi' },
 ]
 
 // Giao diện gốc của app: token nào bỏ trống thì app dùng màu của chính nó.
