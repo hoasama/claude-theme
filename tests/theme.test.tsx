@@ -1,12 +1,18 @@
-import type { ThemeSetArgs } from 'claude-code'
+import type { On, SettingsSource, ThemeSetArgs } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 
 import { checkColors } from '../hooks/make-colors.js'
-import { THEMES } from '../hooks/themes'
+import { STOCK, THEMES } from '../hooks/themes'
 
 const PLUGIN = 'phu-si-themes'
 const START = { cwd: '/', surface: 'desktop', isInteractive: true } as const
 const MENU = { plugin: PLUGIN, surface: 'desktop', component: 'ContextMenu' } as const
+
+// Plugin chỉ được bật trong cài đặt của `source`, các nguồn khác ghi rõ là tắt.
+const enabledFor = (on: On, source: SettingsSource) =>
+  on('settings.read', (_, e) => ({
+    value: { enabledPlugins: { [`${PLUGIN}@claude-theme`]: !e.source || e.source === source } },
+  }))
 
 for (const { id, name, colors, problems, scene } of THEMES) {
   test(`${name}: the app accepts the colors`, async () => {
@@ -37,6 +43,7 @@ test('an older build without style still gets colors and the scene', async ($, o
   const sets: ThemeSetArgs[] = []
   mock.store(on)
   on('session.start', (_, e) => ({ cwd: e.cwd }))
+  enabledFor(on, 'user')
   on('ui.log', () => ({ value: undefined }))
   on('theme.set', (_, e) => {
     sets.push(e)
@@ -56,6 +63,7 @@ test('says why when nothing draws the theme, until something does', async ($, on
   let isDrawn = false
   mock.store(on)
   on('session.start', (_, e) => ({ cwd: e.cwd }))
+  enabledFor(on, 'user')
   on('theme.set', () => ({ value: isDrawn ? { isDrawn, requestId: 'theme' } : { isDrawn, reason: 'no client' } }))
   on('ui.status', (_, e) => {
     shown.push(e.text)
@@ -74,6 +82,7 @@ test('the right-click menu switches the theme, and the next session keeps it', a
   const scenes: unknown[] = []
   mock.store(on)
   on('session.start', (_, e) => ({ cwd: e.cwd }))
+  enabledFor(on, 'user')
   on('theme.set', (_, e) => {
     scenes.push(e.backdrop && 'scene' in e.backdrop && e.backdrop.scene)
 
@@ -95,7 +104,121 @@ test('the right-click menu switches the theme, and the next session keeps it', a
   expect(scenes).toEqual(['sakura', 'phong', 'phong'])
 })
 
-test('a link, a selection or code gets no theme rows', async $ => {
+test('a theme picked in another session is followed, once', async ($, on) => {
+  const scenes: unknown[] = []
+  const clock = mock.clock(on)
+  let saved = 'sakura'
+  on('store.get', () => ({ value: saved }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  enabledFor(on, 'user')
+  on('theme.set', (_, e) => {
+    scenes.push(e.backdrop && 'scene' in e.backdrop && e.backdrop.scene)
+
+    return { value: { isDrawn: true, requestId: 'theme' } }
+  })
+
+  await $.session.start(START)
+  await clock.advance(2000)
+  expect(scenes).toEqual(['sakura'])
+
+  saved = 'phong'
+  await clock.advance(6000)
+  expect(scenes).toEqual(['sakura', 'phong'])
+
+  const ui = await $.ui.mount({ ...MENU, props: {} })
+  expect((await ui.find({ key: 'phong' }))?.text).toContain('Đang dùng')
+  await ui.unmount()
+
+  saved = 'default'
+  await clock.advance(2000)
+  expect(scenes).toEqual(['sakura', 'phong', undefined])
+})
+
+test('the default row paints the stock colors with no scene, and the next session does too', async ($, on) => {
+  const sets: ThemeSetArgs[] = []
+  mock.store(on)
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  enabledFor(on, 'user')
+  on('theme.set', (_, e) => {
+    sets.push(e)
+
+    return { value: { isDrawn: true, requestId: 'theme' } }
+  })
+
+  await $.session.start(START)
+  const ui = await $.ui.mount({ ...MENU, props: {} })
+  await ui.press({ key: 'default' })
+  await ui.unmount()
+  await $.session.start(START)
+  expect(sets.slice(1)).toEqual([STOCK, STOCK])
+  expect(checkColors(STOCK.colors)).toEqual([])
+
+  const again = await $.ui.mount({ ...MENU, props: {} })
+  expect((await again.find({ key: 'default' }))?.text).toContain('Đang dùng')
+  expect((await again.find({ key: 'sakura' }))?.text.includes('Đang dùng')).toBe(false)
+  await again.press({ key: 'sakura' })
+  await again.unmount()
+  expect(sets[3]?.colors?.label).toBe('Sakura Phú Sĩ')
+})
+
+for (const source of ['local', 'project'] as const) {
+  test(`enabled for one repo only (${source}), it sets no theme, adds no rows and says why`, async ($, on) => {
+    const sets: unknown[] = []
+    const shown: unknown[] = []
+    const clock = mock.clock(on)
+    mock.store(on)
+    enabledFor(on, source)
+    on('session.start', (_, e) => ({ cwd: e.cwd }))
+    on('ui.status', (_, e) => {
+      shown.push(e.text)
+
+      return { value: undefined }
+    })
+    on('theme.set', (_, e) => {
+      sets.push(e)
+
+      return { value: { isDrawn: true, requestId: 'theme' } }
+    })
+
+    await $.session.start(START)
+    await clock.advance(4000)
+    const ui = await $.ui.mount({ ...MENU, props: {} })
+    expect(await ui.find({ type: 'Button' })).toBeUndefined()
+    await ui.unmount()
+
+    expect(sets).toEqual([])
+    expect(String(shown[0])).toContain('--scope user')
+  })
+}
+
+test('a terminal draws no theme, so it gets none and no status line', async ($, on) => {
+  const calls: string[] = []
+  mock.store(on)
+  enabledFor(on, 'user')
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('ui.status', () => {
+    calls.push('status')
+
+    return { value: undefined }
+  })
+  on('theme.set', () => {
+    calls.push('theme')
+
+    return { value: { isDrawn: false, reason: 'no client' } }
+  })
+
+  await $.session.start({ ...START, surface: 'terminal' })
+
+  expect(calls).toEqual([])
+})
+
+test('a link, a selection or code gets no theme rows', async ($, on) => {
+  mock.store(on)
+  enabledFor(on, 'user')
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('theme.set', () => ({ value: { isDrawn: true, requestId: 'theme' } }))
+  await $.session.start(START)
+
   for (const props of [
     { link: { href: 'https://example.com' } },
     { selection: { text: 'a' } },
@@ -110,12 +233,14 @@ test('a link, a selection or code gets no theme rows', async $ => {
 test('a store that fails still gets a theme, and says the choice was not kept', async ($, on) => {
   const scenes: unknown[] = []
   const toasts: unknown[] = []
+  const clock = mock.clock(on)
   const fail = () => {
     throw new Error('locked')
   }
   on('store.get', fail)
   on('store.set', fail)
   on('session.start', (_, e) => ({ cwd: e.cwd }))
+  enabledFor(on, 'user')
   on('ui.log', () => ({ value: undefined }))
   on('ui.toast', (_, e) => {
     toasts.push(e)
@@ -132,6 +257,7 @@ test('a store that fails still gets a theme, and says the choice was not kept', 
   const ui = await $.ui.mount({ ...MENU, props: {} })
   await ui.press({ key: 'phong' })
   await ui.unmount()
+  await clock.advance(4000)
 
   expect(scenes).toEqual(['sakura', 'phong'])
   expect(toasts.length).toBe(1)

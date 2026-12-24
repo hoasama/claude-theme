@@ -14,6 +14,11 @@ export const THEMES = [
   { id: 'dem-hoa', name: 'Đêm anh đào', ...demHoa, scene: DEM_HOA, alt: 'Núi Phú Sĩ dưới trăng tròn, anh đào hai bên và cánh hoa rơi' },
 ]
 
+// Giao diện gốc của app: token nào bỏ trống thì app dùng màu của chính nó.
+export const STOCK: ThemeSetArgs = {
+  colors: { v: 1, id: 'default', label: 'Mặc định của Claude', inputs: { light: {}, dark: {} } },
+}
+
 export type Theme = (typeof THEMES)[number]
 
 export const base = (theme: Theme): ThemeSetArgs => ({
