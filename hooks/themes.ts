@@ -14,7 +14,7 @@ export const THEMES = [
   { id: 'phong', name: 'Lá phong Torii', ...phong, scene: PHONG, alt: 'Núi Phú Sĩ bên hồ, cổng torii và lá phong rơi' },
   { id: 'giang-sinh', name: 'Giáng sinh', ...giangSinh, scene: GIANG_SINH, alt: 'Cây thông Noel trong phòng gỗ ấm, hộp quà và cửa sổ tuyết rơi' },
   { id: 'gojo-geto', name: 'Gojo & Geto', ...gojoGeto, scene: GOJO_GETO, alt: 'Gojo và Geto phiên bản chibi gọi tên nhau ở hai góc dưới' },
-  { id: 'gojo', name: 'Gojo Satoru', ...gojo, scene: GOJO, alt: 'Gojo Satoru đeo kính đen ngước nhìn trời xanh, chữ tiếng Nhật hai bên' },
+  { id: 'gojo', name: 'Gojo Satoru', ...gojo, scene: GOJO, alt: 'Gojo Satoru đeo kính đen ngước nhìn trời xanh, chữ tiếng Nhật phía trên' },
 ]
 
 // Giao diện gốc của app: token nào bỏ trống thì app dùng màu của chính nó.
