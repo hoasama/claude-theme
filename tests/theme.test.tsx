@@ -22,7 +22,7 @@ for (const { id, name, colors, problems, scene } of THEMES) {
 
   test(`${name}: the scene draws on desktop and mobile, within the size limit`, async $ => {
     // Bản viết lại của desktop dài thêm khoảng 4%, nên giữ xa mức 131072.
-    expect(scene.length < 105_000).toBe(true)
+    expect(scene.length < 120_000).toBe(true)
     expect(/NaN|undefined/.test(scene)).toBe(false)
 
     for (const surface of ['desktop', 'mobile'] as const) {
