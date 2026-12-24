@@ -29,7 +29,7 @@ Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Lá 
 
 ## Gojo Satoru
 
-- Chế độ sáng: Gojo ngước nhìn trời xanh bên bức tường nắng, chữ tiếng Nhật hai bên.
+- Chế độ sáng: Gojo ngước nhìn trời xanh ở bên phải khung chat, chữ tiếng Nhật bên trái (ẩn khi cửa sổ hẹp).
 - Chế độ tối: cùng cảnh đó dưới ánh trăng.
 - Cảnh đứng yên, màu nhấn xanh lam.
 - Bản SVG để mở bằng Inkscape: `tranh-gojo-theme.svg`.
