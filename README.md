@@ -1,10 +1,10 @@
 # claude-theme
 
-Hai theme cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `phu-si-themes`.
+Ba theme cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `phu-si-themes`.
 
 ## Đổi theme
 
-Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Lá phong Torii** hoặc **Theme: Giáng sinh**. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Theme: Mặc định của Claude** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
+Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Lá phong Torii**, **Theme: Giáng sinh** hoặc **Theme: Gojo & Geto**. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Theme: Mặc định của Claude** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
 
 ## Lá phong Torii (mặc định)
 
@@ -20,7 +20,14 @@ Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Lá 
 - Bản SVG để mở bằng Inkscape: `tranh-giang-sinh.svg`.
 - Muốn đổi hình thì sửa `cong-cu/ve-giang-sinh.py` rồi chạy `python cong-cu/ve-giang-sinh.py`, script ghi lại cả `scene.ts` và bản SVG.
 
-## Chung cho cả hai
+## Gojo & Geto
+
+- Chế độ tối: nền đen, hai nhân vật chibi nét trắng ở hai góc dưới, gọi tên nhau trong bong bóng thoại.
+- Chế độ sáng: cùng cảnh đó trên nền xám nhạt.
+- Cảnh đứng yên, màu nhấn xanh lam trầm.
+- Bản SVG để mở bằng Inkscape: `tranh-gojo-geto.svg`. Sửa xong thì chạy `python cong-cu/chep-gojo-geto.py` để chép nét vào `scene.ts`.
+
+## Chung cho mọi theme
 
 - Tin nhắn có card nền đặc để chữ luôn dễ đọc trên cảnh.
 - Tự theo chế độ sáng hoặc tối của app.
@@ -58,8 +65,9 @@ Plugin chỉ chạy khi cài cho mọi repo (`--scope user`, cũng là mặc đ�
 | --- | --- |
 | `hooks/themes.ts` | Danh sách theme và kiểu dáng tin nhắn dùng chung |
 | `hooks/register.tsx` | Đặt theme khi phiên bắt đầu, vẽ cảnh nền, thêm menu chuột phải |
-| `hooks/phong/`, `hooks/giang-sinh/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
+| `hooks/phong/`, `hooks/giang-sinh/`, `hooks/gojo-geto/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
 | `cong-cu/ve-giang-sinh.py` | Script vẽ cảnh Giáng sinh |
+| `cong-cu/chep-gojo-geto.py` | Script chép tranh Gojo & Geto vào theme |
 | `hooks/bubble.ts` | Thêm màu bong bóng tin nhắn vào bảng màu |
 | `hooks/make-colors.js` | Công cụ tạo màu đi kèm Claude Code, giữ nguyên |
 | `tests/theme.test.tsx` | Kiểm tra màu, bản dự phòng, cảnh nền và menu đổi theme |
