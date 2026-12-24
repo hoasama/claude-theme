@@ -3,7 +3,7 @@ import { makeColors } from '../make-colors.js'
 
 const made = makeColors({
   label: 'Gojo & Geto',
-  // Tranh chỉ có đen trắng, nên màu nhấn là xanh mắt Gojo thật nhạt sắc.
+  // Tranh chỉ có đen trắng, nên màu nhấn là xanh lam trầm, gợi màu mắt Gojo.
   roles: { accent: '#38668a', danger: '#b32d27', success: '#4a7a3a', warning: '#97660f', pro: '#5b5090' },
   light: {
     gray: {

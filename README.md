@@ -25,7 +25,7 @@ Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Lá 
 - Chế độ tối: nền đen, hai nhân vật chibi nét trắng ở hai góc dưới, gọi tên nhau trong bong bóng thoại.
 - Chế độ sáng: cùng cảnh đó trên nền xám nhạt.
 - Cảnh đứng yên, màu nhấn xanh lam trầm.
-- Bản SVG để mở bằng Inkscape: `tranh-gojo-geto.svg`.
+- Bản SVG để mở bằng Inkscape: `tranh-gojo-geto.svg`. Sửa xong thì chạy `python cong-cu/chep-gojo-geto.py` để chép nét vào `scene.ts`.
 
 ## Chung cho mọi theme
 
@@ -67,6 +67,7 @@ Plugin chỉ chạy khi cài cho mọi repo (`--scope user`, cũng là mặc đ�
 | `hooks/register.tsx` | Đặt theme khi phiên bắt đầu, vẽ cảnh nền, thêm menu chuột phải |
 | `hooks/phong/`, `hooks/giang-sinh/`, `hooks/gojo-geto/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
 | `cong-cu/ve-giang-sinh.py` | Script vẽ cảnh Giáng sinh |
+| `cong-cu/chep-gojo-geto.py` | Script chép tranh Gojo & Geto vào theme |
 | `hooks/bubble.ts` | Thêm màu bong bóng tin nhắn vào bảng màu |
 | `hooks/make-colors.js` | Công cụ tạo màu đi kèm Claude Code, giữ nguyên |
 | `tests/theme.test.tsx` | Kiểm tra màu, bản dự phòng, cảnh nền và menu đổi theme |
