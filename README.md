@@ -32,6 +32,10 @@ Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Saku
 
 Terminal và editor không vẽ theme.
 
+### Activity panel bị đóng khi bật theme
+
+App Claude tự ẩn Activity panel khi theme có cảnh nền. Khi cảnh nền đã hiện, bấm nút **Activity panel** ở góc trên bên phải phiên để mở lại. Chỉ cần làm một lần, app sẽ nhớ cho các lần đổi theme sau.
+
 ## Cài đặt
 
 Trong Claude desktop: bấm **+** cạnh ô nhập, chọn **Plugins**, **Add marketplace**, nhập `hoasama/claude-theme`, rồi **Add plugin**.
