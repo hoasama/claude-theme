@@ -14,9 +14,9 @@ Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Lá 
 
 ## Giáng sinh
 
-- Chế độ sáng: phòng gỗ ấm nắng, cây thông Noel bên trái, cửa sổ và hộp quà bên phải.
-- Chế độ tối: cùng căn phòng ban đêm, ánh sáng ấm quanh cây.
-- Tuyết rơi ngoài cửa sổ, sao nhấp nháy trên cây, hộp quà và quanh phòng, màu nhấn xanh thông.
+- Chế độ sáng: cây thông phủ tuyết và hộp quà trên đồi tuyết ở bên phải khung chat, trời màu kem.
+- Chế độ tối: cùng cảnh đó dưới trời đêm xanh.
+- Tuyết rơi chậm, màu nhấn xanh thông. Cây to dần theo cỡ cửa sổ và luôn đứng cạnh khung chat.
 - Bản SVG để mở bằng Inkscape: `tranh-giang-sinh.svg`.
 - Muốn đổi hình thì sửa `cong-cu/ve-giang-sinh.py` rồi chạy `python cong-cu/ve-giang-sinh.py`, script ghi lại cả `scene.ts` và bản SVG.
 
