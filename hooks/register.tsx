@@ -4,6 +4,8 @@ import { base, look, STOCK, type Theme, THEMES } from './themes'
 
 // Giá trị lưu khi người dùng gỡ theme, nên không theme nào được đặt `id` này.
 const DEFAULT = 'default'
+const STOCK_NAME = 'Mặc định của Claude'
+const PANE = 'themes'
 
 let allowed = false
 let current: Theme | undefined
@@ -99,6 +101,24 @@ export const register: Register = on => {
       return next(e)
     }
 
+    const { Button, Text } = $.ui.resolve(e)
+    const open = async () => {
+      const opened = await $.ui.open({ id: PANE, title: 'Theme' })
+
+      if (!opened.isPlaced) {
+        $.ui.toast(`Chưa mở được bảng chọn theme: ${opened.reason}`)
+      }
+    }
+
+    // Menu của app chỉ nhận hàng phẳng, không có danh sách con, nên các theme nằm trong một bảng riêng.
+    return (
+      <Button key="themes" onPress={open}>
+        Đổi theme… <Text dimColor>Đang dùng: {current?.name ?? STOCK_NAME}</Text>
+      </Button>
+    )
+  })
+
+  on('ui.render', { component: 'Pane', requestId: PANE }, ($, e) => {
     const { Box, Button, Text } = $.ui.resolve(e)
     const choose = async (theme?: Theme) => {
       await show($, theme)
@@ -106,15 +126,12 @@ export const register: Register = on => {
     }
 
     return (
-      <Box flexDirection="column">
-        {THEMES.map(theme => (
-          <Button key={theme.id} onPress={() => choose(theme)}>
-            Theme: {theme.name} {theme === current && <Text dimColor>Đang dùng</Text>}
+      <Box flexDirection="column" gap={1}>
+        {[...THEMES, undefined].map(theme => (
+          <Button key={theme?.id ?? DEFAULT} onPress={() => choose(theme)}>
+            {theme?.name ?? STOCK_NAME} {theme === current && <Text dimColor>Đang dùng</Text>}
           </Button>
         ))}
-        <Button key={DEFAULT} onPress={() => choose()}>
-          Theme: Mặc định của Claude {!current && <Text dimColor>Đang dùng</Text>}
-        </Button>
       </Box>
     )
   })
