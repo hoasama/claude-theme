@@ -4,7 +4,7 @@ Năm theme cho Claude desktop (tab Code), đóng gói thành một mod của Cla
 
 ## Đổi theme
 
-Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Lá phong Torii**, **Theme: Giáng sinh**, **Theme: Gojo & Geto**, **Theme: Gojo Satoru** hoặc **Theme: Yato Dracula**. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Theme: Mặc định của Claude** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
+Chuột phải vào một tin nhắn trong khung chat, chọn **Đổi theme…** để mở bảng chọn, rồi bấm vào tên theme. Bảng vẫn mở để bạn thử theme khác. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Mặc định của Claude** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục **Đổi theme…** khi bấm vào link, code hoặc chữ đang bôi chọn.
 
 ## Lá phong Torii (mặc định)
 
@@ -77,15 +77,15 @@ Plugin chỉ chạy khi cài cho mọi repo (`--scope user`, cũng là mặc đ�
 | File | Nội dung |
 | --- | --- |
 | `hooks/themes.ts` | Danh sách theme và kiểu dáng tin nhắn dùng chung |
-| `hooks/register.tsx` | Đặt theme khi phiên bắt đầu, vẽ cảnh nền, thêm menu chuột phải |
+| `hooks/register.tsx` | Đặt theme khi phiên bắt đầu, vẽ cảnh nền, thêm mục **Đổi theme…** vào menu chuột phải, vẽ bảng chọn |
 | `hooks/phong/`, `hooks/giang-sinh/`, `hooks/gojo-geto/`, `hooks/gojo/`, `hooks/yato/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
 | `cong-cu/ve-giang-sinh.py` | Script vẽ cảnh Giáng sinh |
 | `cong-cu/chep-gojo-geto.py` | Script chép tranh Gojo & Geto vào theme |
 | `hooks/bubble.ts` | Thêm màu bong bóng tin nhắn vào bảng màu |
 | `hooks/make-colors.js` | Công cụ tạo màu đi kèm Claude Code, giữ nguyên |
-| `tests/theme.test.tsx` | Kiểm tra màu, bản dự phòng, cảnh nền và menu đổi theme |
+| `tests/theme.test.tsx` | Kiểm tra màu, bản dự phòng, cảnh nền, menu và bảng chọn theme |
 
-Thêm theme mới: tạo một thư mục như trên rồi thêm một dòng vào `hooks/themes.ts`, menu tự có mục mới.
+Thêm theme mới: tạo một thư mục như trên rồi thêm một dòng vào `hooks/themes.ts`, bảng chọn tự có mục mới.
 
 Kiểm tra sau khi sửa:
 
