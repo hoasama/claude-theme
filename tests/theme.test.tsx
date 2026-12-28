@@ -7,6 +7,20 @@ import { STOCK, THEMES } from '../hooks/themes'
 const PLUGIN = 'phu-si-themes'
 const START = { cwd: '/', surface: 'desktop', isInteractive: true } as const
 const MENU = { plugin: PLUGIN, surface: 'desktop', component: 'ContextMenu' } as const
+const PANE = {
+  plugin: PLUGIN,
+  surface: 'desktop',
+  component: 'Pane',
+  requestId: 'themes',
+  props: {
+    title: 'Theme',
+    isFocused: false,
+    bodyColumns: 40,
+    placement: 'dock',
+    scroll: { offset: 0, bodyRows: 20 },
+    view: {},
+  },
+} as const
 
 // Plugin chỉ được bật trong cài đặt của `source`, các nguồn khác ghi rõ là tắt.
 const enabledFor = (on: On, source: SettingsSource) =>
@@ -78,7 +92,7 @@ test('says why when nothing draws the theme, until something does', async ($, on
   expect(shown).toEqual(['no client', undefined])
 })
 
-test('the right-click menu switches the theme, and the next session keeps it', async ($, on) => {
+test('the pane switches the theme, and the next session keeps it', async ($, on) => {
   const scenes: unknown[] = []
   mock.store(on)
   on('session.start', (_, e) => ({ cwd: e.cwd }))
@@ -90,18 +104,47 @@ test('the right-click menu switches the theme, and the next session keeps it', a
   })
 
   await $.session.start(START)
-  const ui = await $.ui.mount({ ...MENU, props: {} })
+  const ui = await $.ui.mount(PANE)
   expect((await ui.find({ key: 'phong' }))?.text).toContain('Đang dùng')
   await ui.press({ key: 'giang-sinh' })
   await ui.unmount()
 
-  const again = await $.ui.mount({ ...MENU, props: {} })
+  const again = await $.ui.mount(PANE)
   expect((await again.find({ key: 'giang-sinh' }))?.text).toContain('Đang dùng')
   expect((await again.find({ key: 'phong' }))?.text.includes('Đang dùng')).toBe(false)
   await again.unmount()
 
   await $.session.start(START)
   expect(scenes).toEqual(['phong', 'giang-sinh', 'giang-sinh'])
+})
+
+test('the right-click menu has one row, which names the theme in use and opens the pane', async ($, on) => {
+  const opened: unknown[] = []
+  const toasts: unknown[] = []
+  mock.store(on)
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  enabledFor(on, 'user')
+  on('theme.set', () => ({ value: { isDrawn: true, requestId: 'theme' } }))
+  on('ui.toast', (_, e) => {
+    toasts.push(e.text)
+
+    return { value: undefined }
+  })
+  on('ui.open', (_, e) => {
+    opened.push(e.id)
+
+    return { value: opened.length === 1 ? { isPlaced: true } : { isPlaced: false, reason: 'no room' } }
+  })
+
+  await $.session.start(START)
+  const ui = await $.ui.mount({ ...MENU, props: {} })
+  expect((await ui.findAll({ type: 'Button' })).map(({ text }) => text)).toEqual(['Đổi theme… Đang dùng: Lá phong Torii'])
+  await ui.press({ key: 'themes' })
+  expect(toasts).toEqual([])
+  await ui.press({ key: 'themes' })
+  expect(String(toasts[0])).toContain('no room')
+  await ui.unmount()
+  expect(opened).toEqual(['themes', 'themes'])
 })
 
 test('a theme picked in another session is followed, once', async ($, on) => {
@@ -125,7 +168,7 @@ test('a theme picked in another session is followed, once', async ($, on) => {
   await clock.advance(6000)
   expect(scenes).toEqual(['phong', 'giang-sinh'])
 
-  const ui = await $.ui.mount({ ...MENU, props: {} })
+  const ui = await $.ui.mount(PANE)
   expect((await ui.find({ key: 'giang-sinh' }))?.text).toContain('Đang dùng')
   await ui.unmount()
 
@@ -134,7 +177,7 @@ test('a theme picked in another session is followed, once', async ($, on) => {
   expect(scenes).toEqual(['phong', 'giang-sinh', undefined])
 })
 
-test('the default row paints the stock colors with no scene, and the next session does too', async ($, on) => {
+test('the default button paints the stock colors with no scene, and the next session does too', async ($, on) => {
   const sets: ThemeSetArgs[] = []
   mock.store(on)
   on('session.start', (_, e) => ({ cwd: e.cwd }))
@@ -146,14 +189,14 @@ test('the default row paints the stock colors with no scene, and the next sessio
   })
 
   await $.session.start(START)
-  const ui = await $.ui.mount({ ...MENU, props: {} })
+  const ui = await $.ui.mount(PANE)
   await ui.press({ key: 'default' })
   await ui.unmount()
   await $.session.start(START)
   expect(sets.slice(1)).toEqual([STOCK, STOCK])
   expect(checkColors(STOCK.colors)).toEqual([])
 
-  const again = await $.ui.mount({ ...MENU, props: {} })
+  const again = await $.ui.mount(PANE)
   expect((await again.find({ key: 'default' }))?.text).toContain('Đang dùng')
   expect((await again.find({ key: 'phong' }))?.text.includes('Đang dùng')).toBe(false)
   await again.press({ key: 'phong' })
@@ -254,7 +297,7 @@ test('a store that fails still gets a theme, and says the choice was not kept', 
   })
 
   await $.session.start(START)
-  const ui = await $.ui.mount({ ...MENU, props: {} })
+  const ui = await $.ui.mount(PANE)
   await ui.press({ key: 'giang-sinh' })
   await ui.unmount()
   await clock.advance(4000)
