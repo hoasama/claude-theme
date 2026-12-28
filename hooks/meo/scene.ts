@@ -7,7 +7,7 @@ const MEO = '<defs><g id="chan"><path d="M4 0C4 5 1 6-1 9-5 14-13 14-15 8-16 5-1
 // Mỗi mốc: mèo và khoảng hai dấu chân sau lưng rộng 680 x scale, vừa khoảng trống còn lại bên phải (nửa cửa sổ - 546px).
 const at = (scale: number) =>
   `.canh{transform:translate(min(546px,50vw - ${680 * scale + 8}px),-70px) scale(${scale}) translate(-375px,-825px)}`
-const STYLE = `.k,.d{fill:#060575}.nen{fill:#ffe7d3}@media (prefers-color-scheme:dark){.k,.d{fill:#e3d3c3}.nen{fill:#1f2433}}${DI}
+const STYLE = `.k,.d{fill:#44516e}.nen{fill:#ffe7d3}@media (prefers-color-scheme:dark){.k,.d{fill:#e3d3c3}.nen{fill:#1f2433}}${DI}
 ${at(0.2)}
 @media (min-width:1430px){${at(0.24)}}
 @media (min-width:1520px){${at(0.3)}}

@@ -49,7 +49,7 @@ Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Lá 
 
 ## Mèo đi dạo
 
-- Chế độ sáng: mèo xanh đậm trên nền kem, đi bộ bên phải khung chat.
+- Chế độ sáng: mèo xanh xám trên nền kem, đi bộ bên phải khung chat.
 - Chế độ tối: mèo màu kem dịu trên nền xanh xám.
 - Mèo bước liên tục, dấu chân mờ dần phía sau, màu nhấn xanh chàm.
 - Bản SVG để mở bằng Inkscape: `tranh-meo.svg`.

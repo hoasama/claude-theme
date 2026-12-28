@@ -35,6 +35,6 @@ const made = makeColors({
 export const problems = made.problems
 
 export const colors = withBubble(made.theme, {
-  light: { background: '#060575', text: '#fff1e4' },
+  light: { background: '#44516e', text: '#fff1e4' },
   dark: { background: '#e3d3c3', text: '#1f2433' },
 })
