@@ -55,7 +55,7 @@ test('an older build without style still gets colors and the scene', async ($, o
   await $.session.start(START)
 
   expect(sets.length).toBe(2)
-  expect(sets[1]?.backdrop).toEqual({ scene: 'giang-sinh', glass: { opacity: 0.85 } })
+  expect(sets[1]?.backdrop).toEqual({ scene: 'christmas', glass: { opacity: 0.85 } })
 })
 
 test('says why when nothing draws the theme, until something does', async ($, on) => {
@@ -91,23 +91,23 @@ test('the right-click menu switches the theme, and the next session keeps it', a
 
   await $.session.start(START)
   const ui = await $.ui.mount({ ...MENU, props: {} })
-  expect((await ui.find({ key: 'giang-sinh' }))?.text).toContain('Đang dùng')
-  await ui.press({ key: 'meo' })
+  expect((await ui.find({ key: 'christmas' }))?.text).toContain('Đang dùng')
+  await ui.press({ key: 'strolling-cat' })
   await ui.unmount()
 
   const again = await $.ui.mount({ ...MENU, props: {} })
-  expect((await again.find({ key: 'meo' }))?.text).toContain('Đang dùng')
-  expect((await again.find({ key: 'giang-sinh' }))?.text.includes('Đang dùng')).toBe(false)
+  expect((await again.find({ key: 'strolling-cat' }))?.text).toContain('Đang dùng')
+  expect((await again.find({ key: 'christmas' }))?.text.includes('Đang dùng')).toBe(false)
   await again.unmount()
 
   await $.session.start(START)
-  expect(scenes).toEqual(['giang-sinh', 'meo', 'meo'])
+  expect(scenes).toEqual(['christmas', 'strolling-cat', 'strolling-cat'])
 })
 
 test('a theme picked in another session is followed, once', async ($, on) => {
   const scenes: unknown[] = []
   const clock = mock.clock(on)
-  let saved = 'giang-sinh'
+  let saved = 'christmas'
   on('store.get', () => ({ value: saved }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   enabledFor(on, 'user')
@@ -119,19 +119,19 @@ test('a theme picked in another session is followed, once', async ($, on) => {
 
   await $.session.start(START)
   await clock.advance(2000)
-  expect(scenes).toEqual(['giang-sinh'])
+  expect(scenes).toEqual(['christmas'])
 
-  saved = 'meo'
+  saved = 'strolling-cat'
   await clock.advance(6000)
-  expect(scenes).toEqual(['giang-sinh', 'meo'])
+  expect(scenes).toEqual(['christmas', 'strolling-cat'])
 
   const ui = await $.ui.mount({ ...MENU, props: {} })
-  expect((await ui.find({ key: 'meo' }))?.text).toContain('Đang dùng')
+  expect((await ui.find({ key: 'strolling-cat' }))?.text).toContain('Đang dùng')
   await ui.unmount()
 
   saved = 'default'
   await clock.advance(2000)
-  expect(scenes).toEqual(['giang-sinh', 'meo', undefined])
+  expect(scenes).toEqual(['christmas', 'strolling-cat', undefined])
 })
 
 test('the default row paints the stock colors with no scene, and the next session does too', async ($, on) => {
@@ -155,10 +155,10 @@ test('the default row paints the stock colors with no scene, and the next sessio
 
   const again = await $.ui.mount({ ...MENU, props: {} })
   expect((await again.find({ key: 'default' }))?.text).toContain('Đang dùng')
-  expect((await again.find({ key: 'giang-sinh' }))?.text.includes('Đang dùng')).toBe(false)
-  await again.press({ key: 'giang-sinh' })
+  expect((await again.find({ key: 'christmas' }))?.text.includes('Đang dùng')).toBe(false)
+  await again.press({ key: 'christmas' })
   await again.unmount()
-  expect(sets[3]?.colors?.label).toBe('Giáng sinh')
+  expect(sets[3]?.colors?.label).toBe('Christmas')
 })
 
 for (const source of ['local', 'project'] as const) {
@@ -255,10 +255,10 @@ test('a store that fails still gets a theme, and says the choice was not kept', 
 
   await $.session.start(START)
   const ui = await $.ui.mount({ ...MENU, props: {} })
-  await ui.press({ key: 'meo' })
+  await ui.press({ key: 'strolling-cat' })
   await ui.unmount()
   await clock.advance(4000)
 
-  expect(scenes).toEqual(['giang-sinh', 'meo'])
+  expect(scenes).toEqual(['christmas', 'strolling-cat'])
   expect(toasts.length).toBe(1)
 })

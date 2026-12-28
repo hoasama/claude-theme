@@ -2,7 +2,7 @@ import { withBubble } from '../bubble'
 import { makeColors } from '../make-colors.js'
 
 const made = makeColors({
-  label: 'Giáng sinh',
+  label: 'Christmas',
   // Màu nhấn xanh thông, để đỏ chỉ còn dành cho lỗi.
   roles: { accent: '#2f6f5b', danger: '#c02a26', success: '#5a7d2f', warning: '#a06a12', pro: '#6a5f9c' },
   codeTheme: { light: 'catppuccin-latte', dark: 'catppuccin-mocha' },

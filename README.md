@@ -1,25 +1,32 @@
 # claude-theme
 
-Hai theme cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `phu-si-themes`.
+Ba theme cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `phu-si-themes`.
 
 ## Đổi theme
 
-Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Giáng sinh** hoặc **Theme: Mèo đi dạo**. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Theme: Mặc định của Claude** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
+Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Christmas**, **Theme: Strolling Cat** hoặc **Theme: Unbothered Duck**. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Theme: Claude Default** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
 
-## Giáng sinh (mặc định)
+## Christmas (mặc định)
 
 - Chế độ sáng: cây thông phủ tuyết và hộp quà trên đồi tuyết ở bên phải khung chat, trời màu kem.
 - Chế độ tối: cùng cảnh đó dưới trời đêm xanh.
 - Tuyết rơi chậm, màu nhấn xanh thông. Cây to dần theo cỡ cửa sổ và luôn đứng cạnh khung chat.
-- Bản SVG để mở bằng Inkscape: `tranh-giang-sinh.svg`.
-- Muốn đổi hình thì sửa `cong-cu/ve-giang-sinh.py` rồi chạy `python cong-cu/ve-giang-sinh.py`, script ghi lại cả `scene.ts` và bản SVG.
+- Bản SVG để mở bằng Inkscape: `christmas.svg`.
+- Muốn đổi hình thì sửa `tools/draw_christmas.py` rồi chạy `python tools/draw_christmas.py`, script ghi lại cả `scene.ts` và bản SVG.
 
-## Mèo đi dạo
+## Strolling Cat
 
 - Chế độ sáng: mèo xanh xám trên nền kem, đi bộ bên phải khung chat.
 - Chế độ tối: mèo màu kem dịu trên nền xanh xám.
 - Mèo bước liên tục, dấu chân mờ dần phía sau, màu nhấn xanh chàm.
-- Bản SVG để mở bằng Inkscape: `tranh-meo.svg`.
+- Bản SVG để mở bằng Inkscape: `strolling-cat.svg`.
+
+## Unbothered Duck
+
+- Chế độ sáng: chú vịt cầm cốc ngồi cạnh laptop bốc cháy ở bên phải khung chat, nền vàng bơ.
+- Chế độ tối: cùng cảnh đó trên nền nâu ấm.
+- Lửa và nét vẽ rung nhẹ liên tục, màu nhấn cam lửa. Hình to dần theo cỡ cửa sổ.
+- Bản SVG để mở bằng Inkscape: `duck.svg`.
 
 ## Chung cho mọi theme
 
@@ -59,8 +66,8 @@ Plugin chỉ chạy khi cài cho mọi repo (`--scope user`, cũng là mặc đ�
 | --- | --- |
 | `hooks/themes.ts` | Danh sách theme và kiểu dáng tin nhắn dùng chung |
 | `hooks/register.tsx` | Đặt theme khi phiên bắt đầu, vẽ cảnh nền, thêm menu chuột phải |
-| `hooks/giang-sinh/`, `hooks/meo/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
-| `cong-cu/ve-giang-sinh.py` | Script vẽ cảnh Giáng sinh |
+| `hooks/christmas/`, `hooks/strolling-cat/`, `hooks/duck/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
+| `tools/draw_christmas.py` | Script vẽ cảnh Christmas |
 | `hooks/bubble.ts` | Thêm màu bong bóng tin nhắn vào bảng màu |
 | `hooks/make-colors.js` | Công cụ tạo màu đi kèm Claude Code, giữ nguyên |
 | `tests/theme.test.tsx` | Kiểm tra màu, bản dự phòng, cảnh nền và menu đổi theme |
