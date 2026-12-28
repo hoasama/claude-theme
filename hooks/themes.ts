@@ -6,8 +6,6 @@ import * as gojoGeto from './gojo-geto/colors'
 import { SCENE as GOJO_GETO } from './gojo-geto/scene'
 import * as meo from './meo/colors'
 import { SCENE as MEO } from './meo/scene'
-import * as vit from './vit/colors'
-import { SCENE as VIT } from './vit/scene'
 import * as yato from './yato/colors'
 import { SCENE as YATO } from './yato/scene'
 
@@ -18,7 +16,6 @@ export const THEMES = [
   { id: 'gojo-geto', name: 'Gojo & Geto', ...gojoGeto, scene: GOJO_GETO, veil: 0.85, alt: 'Gojo và Geto phiên bản chibi gọi tên nhau ở hai góc dưới' },
   { id: 'yato', name: 'Yato Dracula', ...yato, scene: YATO, veil: 0.6, alt: 'Yato ôm má há miệng hoảng hốt trên nền màu Dracula' },
   { id: 'meo', name: 'Mèo đi dạo', ...meo, scene: MEO, veil: 0.85, alt: 'Chú mèo thong thả bước đi, để lại dấu chân mờ dần phía sau' },
-  { id: 'vit', name: 'Vịt bình thản', ...vit, scene: VIT, veil: 0.85, alt: 'Chú vịt cầm cốc ngồi thản nhiên cạnh chiếc laptop bốc cháy' },
 ]
 
 // Giao diện gốc của app: token nào bỏ trống thì app dùng màu của chính nó.

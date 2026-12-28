@@ -1,10 +1,10 @@
 # claude-theme
 
-Năm theme cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `phu-si-themes`.
+Bốn theme cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `phu-si-themes`.
 
 ## Đổi theme
 
-Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Giáng sinh**, **Theme: Gojo & Geto**, **Theme: Yato Dracula**, **Theme: Mèo đi dạo** hoặc **Theme: Vịt bình thản**. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Theme: Mặc định của Claude** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
+Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Giáng sinh**, **Theme: Gojo & Geto**, **Theme: Yato Dracula** hoặc **Theme: Mèo đi dạo**. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Theme: Mặc định của Claude** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
 
 ## Giáng sinh (mặc định)
 
@@ -33,13 +33,6 @@ Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Giá
 - Chế độ tối: mèo màu kem dịu trên nền xanh xám.
 - Mèo bước liên tục, dấu chân mờ dần phía sau, màu nhấn xanh chàm.
 - Bản SVG để mở bằng Inkscape: `tranh-meo.svg`.
-
-## Vịt bình thản
-
-- Chế độ sáng: chú vịt cầm cốc ngồi cạnh laptop bốc cháy ở bên phải khung chat, nền vàng bơ.
-- Chế độ tối: cùng cảnh đó trên nền nâu ấm.
-- Lửa và nét vẽ rung nhẹ liên tục, màu nhấn cam lửa. Hình to dần theo cỡ cửa sổ.
-- Bản SVG để mở bằng Inkscape: `tranh-vit.svg`.
 
 ## Chung cho mọi theme
 
@@ -79,7 +72,7 @@ Plugin chỉ chạy khi cài cho mọi repo (`--scope user`, cũng là mặc đ�
 | --- | --- |
 | `hooks/themes.ts` | Danh sách theme và kiểu dáng tin nhắn dùng chung |
 | `hooks/register.tsx` | Đặt theme khi phiên bắt đầu, vẽ cảnh nền, thêm menu chuột phải |
-| `hooks/giang-sinh/`, `hooks/gojo-geto/`, `hooks/yato/`, `hooks/meo/`, `hooks/vit/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
+| `hooks/giang-sinh/`, `hooks/gojo-geto/`, `hooks/yato/`, `hooks/meo/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
 | `cong-cu/ve-giang-sinh.py` | Script vẽ cảnh Giáng sinh |
 | `cong-cu/chep-gojo-geto.py` | Script chép tranh Gojo & Geto vào theme |
 | `hooks/bubble.ts` | Thêm màu bong bóng tin nhắn vào bảng màu |
