@@ -1,6 +1,6 @@
 # claude-theme
 
-Sáu theme cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `phu-si-themes`.
+Bảy theme cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `phu-si-themes`.
 
 ## Đổi theme
 
@@ -47,6 +47,13 @@ Chuột phải vào một tin nhắn trong khung chat, chọn **Đổi theme…*
 - Chế độ sáng: cùng nhân vật trên nền kem của Alucard, bản sáng chính thức của Dracula.
 - Cảnh đứng yên, màu nhấn tím. Nhân vật to dần theo cỡ cửa sổ và luôn đứng cạnh khung chat.
 
+## Mèo đi dạo
+
+- Chế độ sáng: mèo xanh xám trên nền kem, đi bộ bên phải khung chat.
+- Chế độ tối: mèo màu kem dịu trên nền xanh xám.
+- Mèo bước liên tục, dấu chân mờ dần phía sau, màu nhấn xanh chàm.
+- Bản SVG để mở bằng Inkscape: `tranh-meo.svg`.
+
 ## Chung cho mọi theme
 
 - Tin nhắn có card nền đặc để chữ luôn dễ đọc trên cảnh.
@@ -85,7 +92,7 @@ Plugin chỉ chạy khi cài cho mọi repo (`--scope user`, cũng là mặc đ�
 | --- | --- |
 | `hooks/themes.ts` | Danh sách theme và kiểu dáng tin nhắn dùng chung |
 | `hooks/register.tsx` | Đặt theme khi phiên bắt đầu, vẽ cảnh nền, thêm mục **Đổi theme…** vào menu chuột phải, vẽ bảng chọn |
-| `hooks/phong/`, `hooks/anh-dao/`, `hooks/giang-sinh/`, `hooks/gojo-geto/`, `hooks/gojo/`, `hooks/yato/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
+| `hooks/phong/`, `hooks/anh-dao/`, `hooks/giang-sinh/`, `hooks/gojo-geto/`, `hooks/gojo/`, `hooks/yato/`, `hooks/meo/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
 | `cong-cu/ve-giang-sinh.py` | Script vẽ cảnh Giáng sinh |
 | `cong-cu/chep-gojo-geto.py` | Script chép tranh Gojo & Geto vào theme |
 | `hooks/bubble.ts` | Thêm màu bong bóng tin nhắn vào bảng màu |
