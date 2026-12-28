@@ -108,7 +108,7 @@ CAY=('<path class="shade" d="M859 598C868 593 882 590 898 588.500L930 586C955 58
 
 KIEU=f'{css(0)}@media (prefers-color-scheme:dark){{{css(1)}}}'
 ts=f"""// Đồi tuyết và cây thông, vẽ bằng `cong-cu/ve-giang-sinh.py`, đừng sửa tay. Hai chế độ dùng chung nét vẽ, chỉ đổi màu.
-// Vị trí theo cảnh Yato: 546px = 136 (thanh bên trái mở đẩy khung chat) + 384 (nửa khung chat) + 26 để tránh lớp mờ cạnh khung.
+// Vị trí: 546px = 136 (thanh bên trái mở đẩy khung chat) + 384 (nửa khung chat) + 26 để tránh lớp mờ cạnh khung.
 // Mỗi mốc: cây rộng 362 x scale, vừa khoảng trống còn lại bên phải (nửa cửa sổ - 546px).
 const at = (scale: number) => `.cay{{transform:translate(min(546px,50vw - 114px),-85px) scale(${{scale}}) translate(-728px,-605px)}}`
 const STYLE = `{KIEU}

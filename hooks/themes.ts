@@ -2,19 +2,13 @@ import type { ThemeSetArgs } from 'claude-code'
 
 import * as giangSinh from './giang-sinh/colors'
 import { SCENE as GIANG_SINH } from './giang-sinh/scene'
-import * as gojoGeto from './gojo-geto/colors'
-import { SCENE as GOJO_GETO } from './gojo-geto/scene'
 import * as meo from './meo/colors'
 import { SCENE as MEO } from './meo/scene'
-import * as yato from './yato/colors'
-import { SCENE as YATO } from './yato/scene'
 
 // `veil` là độ đậm lớp app phủ lên cảnh nền quanh khung chat.
 // `id` vừa là tên cảnh nền, vừa là giá trị lưu lựa chọn. Theme đầu tiên là mặc định.
 export const THEMES = [
   { id: 'giang-sinh', name: 'Giáng sinh', ...giangSinh, scene: GIANG_SINH, veil: 0.85, alt: 'Cây thông Noel phủ tuyết và hộp quà trên đồi tuyết' },
-  { id: 'gojo-geto', name: 'Gojo & Geto', ...gojoGeto, scene: GOJO_GETO, veil: 0.85, alt: 'Gojo và Geto phiên bản chibi gọi tên nhau ở hai góc dưới' },
-  { id: 'yato', name: 'Yato Dracula', ...yato, scene: YATO, veil: 0.6, alt: 'Yato ôm má há miệng hoảng hốt trên nền màu Dracula' },
   { id: 'meo', name: 'Mèo đi dạo', ...meo, scene: MEO, veil: 0.85, alt: 'Chú mèo thong thả bước đi, để lại dấu chân mờ dần phía sau' },
 ]
 
