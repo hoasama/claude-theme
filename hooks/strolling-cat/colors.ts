@@ -2,7 +2,7 @@ import { withBubble } from '../bubble'
 import { makeColors } from '../make-colors.js'
 
 const made = makeColors({
-  label: 'Mèo đi dạo',
+  label: 'Strolling Cat',
   roles: { accent: '#3a3aa8', danger: '#b3261e', success: '#3f7a4c', warning: '#94660f', pro: '#6a4a96' },
   light: {
     gray: {

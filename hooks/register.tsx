@@ -113,7 +113,7 @@ export const register: Register = on => {
           </Button>
         ))}
         <Button key={DEFAULT} onPress={() => choose()}>
-          Theme: Mặc định của Claude {!current && <Text dimColor>Đang dùng</Text>}
+          Theme: Claude Default {!current && <Text dimColor>Đang dùng</Text>}
         </Button>
       </Box>
     )
