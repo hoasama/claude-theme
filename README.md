@@ -1,10 +1,10 @@
 # claude-theme
 
-Bốn theme cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `phu-si-themes`.
+Hai theme cho Claude desktop (tab Code), đóng gói thành một mod của Claude Code tên `phu-si-themes`.
 
 ## Đổi theme
 
-Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Giáng sinh**, **Theme: Gojo & Geto**, **Theme: Yato Dracula** hoặc **Theme: Mèo đi dạo**. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Theme: Mặc định của Claude** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
+Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Giáng sinh** hoặc **Theme: Mèo đi dạo**. Giao diện đổi ngay, các phiên khác đang mở có plugin đổi theo sau khoảng 2 giây, và các phiên sau vẫn giữ lựa chọn đó. Chọn **Theme: Mặc định của Claude** để gỡ theme và trở về giao diện gốc của app. Menu không hiện mục theme khi bấm vào link, code hoặc chữ đang bôi chọn.
 
 ## Giáng sinh (mặc định)
 
@@ -13,19 +13,6 @@ Chuột phải vào một tin nhắn trong khung chat rồi chọn **Theme: Giá
 - Tuyết rơi chậm, màu nhấn xanh thông. Cây to dần theo cỡ cửa sổ và luôn đứng cạnh khung chat.
 - Bản SVG để mở bằng Inkscape: `tranh-giang-sinh.svg`.
 - Muốn đổi hình thì sửa `cong-cu/ve-giang-sinh.py` rồi chạy `python cong-cu/ve-giang-sinh.py`, script ghi lại cả `scene.ts` và bản SVG.
-
-## Gojo & Geto
-
-- Chế độ tối: nền đen, hai nhân vật chibi nét trắng ở hai góc dưới, gọi tên nhau trong bong bóng thoại.
-- Chế độ sáng: cùng cảnh đó trên nền xám nhạt.
-- Cảnh đứng yên, màu nhấn xanh lam trầm.
-- Bản SVG để mở bằng Inkscape: `tranh-gojo-geto.svg`. Sửa xong thì chạy `python cong-cu/chep-gojo-geto.py` để chép nét vào `scene.ts`.
-
-## Yato Dracula
-
-- Chế độ tối: Yato ôm má hoảng hốt ở góc dưới bên phải, có viền trắng bao quanh, nền và giao diện theo bảng màu Dracula của VS Code, code cũng tô màu Dracula.
-- Chế độ sáng: cùng nhân vật trên nền kem của Alucard, bản sáng chính thức của Dracula.
-- Cảnh đứng yên, màu nhấn tím. Nhân vật to dần theo cỡ cửa sổ và luôn đứng cạnh khung chat.
 
 ## Mèo đi dạo
 
@@ -72,9 +59,8 @@ Plugin chỉ chạy khi cài cho mọi repo (`--scope user`, cũng là mặc đ�
 | --- | --- |
 | `hooks/themes.ts` | Danh sách theme và kiểu dáng tin nhắn dùng chung |
 | `hooks/register.tsx` | Đặt theme khi phiên bắt đầu, vẽ cảnh nền, thêm menu chuột phải |
-| `hooks/giang-sinh/`, `hooks/gojo-geto/`, `hooks/yato/`, `hooks/meo/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
+| `hooks/giang-sinh/`, `hooks/meo/` | Mỗi theme một thư mục: `colors.ts` là bảng màu, `scene.ts` là cảnh nền |
 | `cong-cu/ve-giang-sinh.py` | Script vẽ cảnh Giáng sinh |
-| `cong-cu/chep-gojo-geto.py` | Script chép tranh Gojo & Geto vào theme |
 | `hooks/bubble.ts` | Thêm màu bong bóng tin nhắn vào bảng màu |
 | `hooks/make-colors.js` | Công cụ tạo màu đi kèm Claude Code, giữ nguyên |
 | `tests/theme.test.tsx` | Kiểm tra màu, bản dự phòng, cảnh nền và menu đổi theme |
